@@ -109,8 +109,8 @@ async function send(){
 
  try{
   history.push({role:"user",content:question});
-history = history.slice(0, 2);
-  const result = await model(history,{
+
+  const result = await model(question,{
    max_new_tokens:35,
    temperature:0.7
   });
@@ -119,8 +119,8 @@ history = history.slice(0, 2);
   const answer = Array.isArray(reply)
    ? reply[reply.length-1].content
    : reply;
-
-  addMessage(answer,"ai");
+const cleanAnswer = answer.replace(/^Assistant:\s*/i, "").trim();
+  addMessage(cleanAnswer,"ai");
   history.push({role:"assistant",content:answer});
 
  }catch(error){
