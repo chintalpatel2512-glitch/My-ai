@@ -108,7 +108,7 @@ async function send(){
  status.textContent = "C.P. AI सोच रहा है...";
 
  try{
-  history.push({role:"user",content:question});
+  
 
   const result = await model(question,{
    max_new_tokens:35,
@@ -121,7 +121,7 @@ async function send(){
    : reply;
 const cleanAnswer = answer.replace(/^Assistant:\s*/i, "").trim();
   addMessage(cleanAnswer,"ai");
-  history.push({role:"assistant",content:answer});
+  
 
  }catch(error){
   addMessage("Error: " + error.message,"ai");
