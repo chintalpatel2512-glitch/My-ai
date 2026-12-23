@@ -82,6 +82,7 @@ function addMessage(text, type){
 async function loadModel(){
  try{
   status.textContent = "AI मॉडल डाउनलोड हो रहा है...";
+  console.log("Model loading started");
   model = await pipeline(
    "text-generation",
    "HuggingFaceTB/SmolLM2-360M-Instruct"
