@@ -112,7 +112,7 @@ async function send(){
 
  try{
   history.push({role:"user",content:question});
-
+history = history.slice(0, 2);
   const result = await model(history,{
    max_new_tokens:35,
    temperature:0.7
