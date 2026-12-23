@@ -1,15 +1,40 @@
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("My AI Backend is Running!");
+app.use(express.static(__dirname));
+
+app.get("/api/status", (req, res) => {
+  res.json({
+    name: "C.P. AI",
+    status: "Online",
+    version: "1.0"
+  });
 });
 
-app.listen(process.env.PORT || 3000, () => {
-  console.log("My AI Server Started");
+app.post("/api/chat", (req, res) => {
+  const { message } = req.body;
+
+  if (!message || !message.trim()) {
+    return res.status(400).json({
+      error: "Please enter a message"
+    });
+  }
+
+  res.json({
+    reply: "Welcome to C.P. AI! Your backend is connected. AI model will be added next."
+  });
 });
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("C.P. AI Server Started");
+});
+
